@@ -1,3 +1,4 @@
+
 # solicitacao.py - controla uma solicitação de compra
 
 AGUARDANDO = "aguardando_aprovacao"
@@ -22,6 +23,19 @@ class SolicitacaoCompra:
         self.status = AGUARDANDO
         self.historico = []
         self._registrar(solicitante, "Solicitação aberta")
+
+    @classmethod
+    def do_banco(cls, linha, itens, historico):
+        pedido = cls(
+            linha["numero"],
+            linha["unidade"],
+            linha["solicitante"],
+            linha["supervisor"]
+        )
+        pedido.status = linha["status"]
+        pedido.itens = itens
+        pedido.historico = historico
+        return pedido
 
     # Guarda uma mudança no histórico
     def _registrar(self, quem, nota):
