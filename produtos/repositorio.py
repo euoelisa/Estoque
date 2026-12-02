@@ -16,4 +16,4 @@ def almoxarifado():
 
 
 def buscar(codigo):
-    return _almox.buscar(codigo)s
+    return _almox.buscar(codigo)

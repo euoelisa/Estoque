@@ -1,6 +1,8 @@
+
 from fastapi import FastAPI
 from produtos import rotas as produtos_rotas
 from usuarios import rotas as usuarios_rotas
+from solicitacoes import rotas as solicitacoes_rotas
 
 app = FastAPI(
     title="Sistema de Almoxarifado",
@@ -16,3 +18,4 @@ def saude():
 
 app.include_router(usuarios_rotas.router)
 app.include_router(produtos_rotas.router)
+app.include_router(solicitacoes_rotas.router)
